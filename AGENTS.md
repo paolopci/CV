@@ -236,13 +236,26 @@ Se un controllo fallisce o resta dubbio, fermati e chiedi conferma. L'eccezione 
 
 ## 14. Pubblicazione su GitHub Pages
 
-`.github/workflows/static.yml` parte su push a `main` o avvio manuale. Usa Node.js 22,
-`npm ci` e `npm run build` e pubblica soltanto `dist/`. Il workflow attuale non esegue
-Jest. Esegui i test pertinenti prima del rilascio. La procedura CI non autorizza installazioni
-locali, push o pubblicazioni.
+`.github/workflows/static.yml` esegue il controllo `Jest and production build` sulle PR
+verso `main`, sui push a `main` e su avvio manuale. Con Node.js 22 esegue `npm ci`,
+`npm test -- --ci --runInBand`, `npm run build` e verifica asset, hash e ordine di Prism.
+Solo un push o avvio manuale su `main` con verifica superata carica l'artefatto `dist/`.
+Solo il job `deploy` riceve i permessi di pubblicazione. L'ambiente è `github-pages`.
+La procedura CI non autorizza installazioni locali, push o pubblicazioni senza consenso.
+
+- Configura Pages con origine GitHub Actions (`build_type=workflow`). Evita la pubblicazione
+  parallela dalla radice di un branch. La CI ricrea `dist/` dalle sorgenti a ogni esecuzione.
+- Dopo il merge verifica una sola pubblicazione per commit, HTTP 200 su `/CV/`, risorse
+  minificate e relativi hash, PDF e corsi. Controlla che la pagina non usi gli script sorgente.
+- Se la verifica fallisce, correggi la PR e ripeti i controlli. Se il sito pubblicato è
+  degradato, individua l'ultimo commit funzionante e ripristina le modifiche necessarie
+  tramite PR verificata. Non riattivare la pubblicazione da branch con il deploy automatico attivo.
 
 ## 15. Commit e richieste di integrazione
 
+- Usa un branch dedicato e una PR aggiornata rispetto a `main`. Il controllo
+  `Jest and production build` è obbligatorio. Non è richiesta una revisione umana.
+  Sono vietati push diretti, push forzati ed eliminazione di `main`, anche agli amministratori.
 - Le modifiche di ogni commit sono mirate e coerenti con il task.
 - `node_modules/` non deve essere incluso nei commit.
 - Prima di proporre un commit, lo stato Git permette di distinguere modifiche non correlate.
