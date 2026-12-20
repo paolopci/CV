@@ -74,3 +74,16 @@ CTA chiare e ritratto laterale, mantenendo l'identità tecnica dello sfondo anim
 - Titolo, ritratto, proof point e CTA rientrano nel primo viewport.
 - Nessun overflow mobile; FAB e CTA non si sovrappongono.
 - Anchor `Intro`, download CV, Contatti e reduced motion conservati.
+
+## Pubblicazione unica tramite GitHub Actions
+
+L'obiettivo è impedire che il deploy dalla radice di `main` sovrascriva la build minificata.
+
+1. Verificare su PR Jest, build e integrità di `dist/` senza permessi di pubblicazione.
+2. Rendere obbligatori PR e controllo aggiornato su `main`, senza eccezioni amministrative.
+3. Selezionare GitHub Actions come unica origine Pages prima del merge.
+4. Dopo il merge verificare un solo deploy, HTML, hash, PDF, immagini e funzionalità online.
+
+Intervento limitato a `.github/workflows/static.yml`, `AGENTS.md`, questo piano e impostazioni
+GitHub. Restano invariati codice applicativo, dipendenze e versionamento di `dist/`.
+In caso di errore seguire la procedura di ripristino in `AGENTS.md`, sezione 14.
